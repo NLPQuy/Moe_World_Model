@@ -1,6 +1,7 @@
 from ..multiagent_mujoco.mujoco_multi import MujocoMulti
 from ..custom_suites.utils import tolerance
 import numpy as np
+import mujoco
 
 _RUN_SPEED = 10
 _RUN_BACKWARDS_SPEED = 8
@@ -19,7 +20,8 @@ class HalfCheetahMulti(MujocoMulti):
         self.jump_speed = kwargs.get("jump_speed", _JUMP_SPEED)
         self.jump_height = kwargs.get("jump_height", _JUMP_HEIGHT)
 
-        body_names = self.wrapped_env.env.env.model.body_names
+        model = self.wrapped_env.unwrapped.model
+        body_names = [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, i) for i in range(model.nbody)]
         self.body_idxes = {name: idx for idx, name in enumerate(body_names)}
         self.xyz_index = {'x': 0, 'y': 1, 'z': 2}
 

@@ -1,4 +1,4 @@
-import gym
+import gymnasium as gym
 import numpy as np
 from gym.spaces import Box
 
@@ -82,6 +82,7 @@ class MujocoMulti(MultiAgentEnv):
         self.timelimit_env = self.wrapped_env.env
         self.timelimit_env._max_episode_steps = self.episode_limit
         self.env = self.timelimit_env.env
+        self.env = self.timelimit_env.env
         self.timelimit_env.reset()
         self.obs_size = self.get_obs_size()
         self.share_obs_size = self.get_state_size()
@@ -131,7 +132,9 @@ class MujocoMulti(MultiAgentEnv):
             ]
         )
 
-        obs_n, reward_n, done_n, info_n = self.wrapped_env.step(flat_actions)
+        # Gymnasium returns 5 values: obs, reward, terminated, truncated, info
+        obs_n, reward_n, terminated, truncated, info_n = self.wrapped_env.step(flat_actions)
+        done_n = terminated or truncated  # Combine for backward compatibility
         self.steps += 1
 
         info = {}
@@ -147,7 +150,7 @@ class MujocoMulti(MultiAgentEnv):
 
     def get_obs(self):
         """Returns all agent observations in a list"""
-        state = self.env._get_obs()
+        state = self.env.unwrapped._get_obs()
         obs_n = []
         for a in range(self.n_agents):
             agent_id_feats = np.zeros(self.n_agents, dtype=np.float32)
@@ -162,7 +165,7 @@ class MujocoMulti(MultiAgentEnv):
 
     def get_obs_agent(self, agent_id):
         if self.agent_obsk is None:
-            return self.env._get_obs()
+            return self.env.unwrapped._get_obs()
         else:
             # return build_obs(self.env,
             #                       self.k_dicts[agent_id],
@@ -187,7 +190,7 @@ class MujocoMulti(MultiAgentEnv):
 
     def get_state(self, team=None):
         # TODO: May want global states for different teams (so cannot see what the other team is communicating e.g.)
-        state = self.env._get_obs()
+        state = self.env.unwrapped._get_obs()
         state_normed = (state - np.mean(state)) / np.std(state)
         share_obs = []
         for a in range(self.n_agents):
@@ -221,7 +224,11 @@ class MujocoMulti(MultiAgentEnv):
     def reset(self, **kwargs):
         """ Returns initial observations and states"""
         self.steps = 0
-        self.timelimit_env.reset()
+        self.steps = 0
+        if hasattr(self, "_seed"):
+            self.timelimit_env.reset(seed=self._seed)
+        else:
+            self.timelimit_env.reset()
         return self.get_obs()
 
     def render(self, **kwargs):
@@ -232,7 +239,7 @@ class MujocoMulti(MultiAgentEnv):
         # raise NotImplementedError
 
     def seed(self, args):
-        self.wrapped_env.seed(args)
+        self._seed = args
 
     def get_env_info(self):
 

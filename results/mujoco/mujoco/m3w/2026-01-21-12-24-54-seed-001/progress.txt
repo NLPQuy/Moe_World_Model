@@ -1,0 +1,6 @@
+
+******** iter: 0.1K, steps: 0.4K/2.0M, iter_time: 177.1s, total_time: 0:02:57 ********
+warmup_info, reward_acc: 0.794703, reward_err: 0.019277, dynamics_loss: 0.006058, reward_loss: 0.353506, q_loss: 1.481696, balance_loss: 1.629832, total_loss: 0.305496, actor_loss: -0.170611, pi_scale: 1.000000
+
+******** iter: 0.2K, steps: 0.8K/2.0M, iter_time: 161.9s, total_time: 0:05:38 ********
+warmup_info, reward_acc: 0.847860, reward_err: 0.016247, dynamics_loss: 0.002591, reward_loss: 0.231918, q_loss: 0.961853, balance_loss: 0.917600, total_loss: 0.171663, actor_loss: -0.484257, pi_scale: 1.000000

@@ -15,7 +15,7 @@ ENV_REGISTRY = {
 }
 
 ARGS_REGISTRY = {
-    "2_cheetah": {"scenario": "HalfCheetah-v2", "agent_conf": "2x3", "agent_obsk": 0},
+    "2_cheetah": {"scenario": "HalfCheetah-v4", "agent_conf": "2x3", "agent_obsk": 0},
     "2_humanoid": {"scenario": "Humanoid-v2", "agent_conf": "9|8", "agent_obsk": 0},
     "2_humanoid_standup": {"scenario": "HumanoidStandup-v2", "agent_conf": "9|8", "agent_obsk": 0},
     "2_reacher": {"scenario": "Reacher-v2", "agent_conf": "2x1", "agent_obsk": 0},

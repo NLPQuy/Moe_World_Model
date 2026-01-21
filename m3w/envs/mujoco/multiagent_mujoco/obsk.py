@@ -143,7 +143,7 @@ def build_actions(agent_partitions, k_dict):
     pass
 
 def get_parts_and_edges(label, partitioning):
-    if label in ["half_cheetah", "HalfCheetah-v2"]:
+    if label in ["half_cheetah", "HalfCheetah-v2", "HalfCheetah-v4"]:
 
         # define Mujoco graph
         bthigh = Node("bthigh", -6, -6, 0)
